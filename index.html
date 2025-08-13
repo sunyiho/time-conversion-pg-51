@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>时间单位换算</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen p-4 sm:p-8 flex items-center justify-center">
+    <div class="max-w-4xl w-full bg-white p-6 rounded-2xl shadow-xl border-t-8 border-blue-500">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-center text-gray-800 mb-2">时间单位换算</h1>
+        <p class="text-center text-gray-600 mb-6">根据图片内容，帮助你练习时间单位换算。</p>
+        
+        <!-- Toggle button for displaying conversion facts -->
+        <div class="text-center mb-6">
+            <button id="toggleFactsButton" class="bg-teal-500 text-white py-2 px-4 rounded-full font-bold shadow-lg hover:bg-teal-600 transition-transform transform hover:scale-105">
+                隐藏基础知识
+            </button>
+        </div>
+
+        <!-- Conversion facts container -->
+        <div id="factsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4 text-center">
+            <div class="p-4 bg-yellow-100 rounded-lg border-2 border-yellow-400 shadow-sm">1 天 = 24 小时</div>
+            <div class="p-4 bg-purple-100 rounded-lg border-2 border-purple-400 shadow-sm">1 个星期 = 7 天</div>
+            <div class="p-4 bg-green-100 rounded-lg border-2 border-green-400 shadow-sm">1 年 = 12 个月</div>
+            <div class="p-4 bg-blue-100 rounded-lg border-2 border-blue-400 shadow-sm">1 个年代 = 10 年</div>
+            <div class="p-4 bg-red-100 rounded-lg border-2 border-red-400 shadow-sm">1 个世纪 = 100 年</div>
+        </div>
+
+        <h2 class="text-2xl font-bold text-gray-700 mt-8 mb-4">选择你要练习的换算</h2>
+        
+        <!-- Conversion buttons container -->
+        <div id="conversionButtons" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
+            <button class="conversion-btn bg-blue-500 text-white p-2 rounded-lg hover:bg-blue-600 transition-colors shadow" data-type="dayToHour">天 → 小时</button>
+            <button class="conversion-btn bg-blue-500 text-white p-2 rounded-lg hover:bg-blue-600 transition-colors shadow" data-type="hourToDay">小时 → 天</button>
+            <button class="conversion-btn bg-green-500 text-white p-2 rounded-lg hover:bg-green-600 transition-colors shadow" data-type="weekToDay">星期 → 天</button>
+            <button class="conversion-btn bg-green-500 text-white p-2 rounded-lg hover:bg-green-600 transition-colors shadow" data-type="dayToWeek">天 → 星期</button>
+            <button class="conversion-btn bg-purple-500 text-white p-2 rounded-lg hover:bg-purple-600 transition-colors shadow" data-type="yearToMonth">年 → 月</button>
+            <button class="conversion-btn bg-purple-500 text-white p-2 rounded-lg hover:bg-purple-600 transition-colors shadow" data-type="monthToYear">月 → 年</button>
+            <button class="conversion-btn bg-yellow-500 text-gray-800 p-2 rounded-lg hover:bg-yellow-600 transition-colors shadow" data-type="decadeToYear">年代 → 年</button>
+            <button class="conversion-btn bg-yellow-500 text-gray-800 p-2 rounded-lg hover:bg-yellow-600 transition-colors shadow" data-type="yearToDecade">年 → 年代</button>
+            <button class="conversion-btn bg-pink-500 text-white p-2 rounded-lg hover:bg-pink-600 transition-colors shadow" data-type="centuryToDecade">世纪 → 年代</button>
+            <button class="conversion-btn bg-pink-500 text-white p-2 rounded-lg hover:bg-pink-600 transition-colors shadow" data-type="decadeToCentury">年代 → 世纪</button>
+            <button class="conversion-btn bg-red-500 text-white p-2 rounded-lg hover:bg-red-600 transition-colors shadow" data-type="centuryToYear">世纪 → 年</button>
+            <button class="conversion-btn bg-red-500 text-white p-2 rounded-lg hover:bg-red-600 transition-colors shadow" data-type="yearToCentury">年 → 世纪</button>
+        </div>
+
+        <!-- Conversion form container -->
+        <div id="conversionFormContainer" class="hidden">
+            <div class="mt-4 p-4 bg-gray-100 rounded-lg shadow-inner">
+                <h3 id="conversionTitle" class="text-xl font-semibold mb-2"></h3>
+                <form id="conversionForm" class="space-y-4">
+                    <div class="flex items-center space-x-2">
+                        <label for="input" class="text-gray-700">输入数值:</label>
+                        <input id="input" type="number" class="flex-grow p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="例如: 1">
+                    </div>
+                    <div class="flex space-x-2">
+                        <button type="submit" class="bg-indigo-500 text-white font-bold py-2 px-4 rounded-lg hover:bg-indigo-600 transition-colors shadow-md">计算</button>
+                        <button type="button" id="toggleHintButton" class="bg-gray-400 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-500 transition-colors shadow-md">
+                            显示提示
+                        </button>
+                    </div>
+                </form>
+                <!-- Hint and feedback containers -->
+                <p id="hintContainer" class="hidden mt-2 text-sm text-gray-600 p-2 bg-yellow-100 rounded-lg border-l-4 border-yellow-500"></p>
+                <p id="feedbackContainer" class="mt-4 text-lg font-medium"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggleFactsButton = document.getElementById('toggleFactsButton');
+            const factsContainer = document.getElementById('factsContainer');
+            const conversionButtons = document.getElementById('conversionButtons');
+            const conversionFormContainer = document.getElementById('conversionFormContainer');
+            const conversionForm = document.getElementById('conversionForm');
+            const conversionTitle = document.getElementById('conversionTitle');
+            const inputElement = document.getElementById('input');
+            const toggleHintButton = document.getElementById('toggleHintButton');
+            const hintContainer = document.getElementById('hintContainer');
+            const feedbackContainer = document.getElementById('feedbackContainer');
+
+            let currentConversionType = null;
+            let showHint = false;
+
+            // Toggle conversion facts display
+            toggleFactsButton.addEventListener('click', () => {
+                const isHidden = factsContainer.classList.toggle('hidden');
+                toggleFactsButton.textContent = isHidden ? '显示基础知识' : '隐藏基础知识';
+            });
+
+            // Handle conversion button clicks
+            conversionButtons.addEventListener('click', (e) => {
+                if (e.target.classList.contains('conversion-btn')) {
+                    currentConversionType = e.target.dataset.type;
+                    conversionFormContainer.classList.remove('hidden');
+                    updateFormDisplay();
+                }
+            });
+
+            // Update form display based on selected conversion type
+            function updateFormDisplay() {
+                inputElement.value = '';
+                feedbackContainer.textContent = '';
+                hintContainer.classList.add('hidden');
+                toggleHintButton.textContent = '显示提示';
+
+                let title = '';
+                switch (currentConversionType) {
+                    case 'dayToHour': title = '天换算成小时'; break;
+                    case 'hourToDay': title = '小时换算成天'; break;
+                    case 'weekToDay': title = '星期换算成天'; break;
+                    case 'dayToWeek': title = '天换算成星期'; break;
+                    case 'yearToMonth': title = '年换算成月'; break;
+                    case 'monthToYear': title = '月换算成年'; break;
+                    case 'decadeToYear': title = '年代换算成年'; break;
+                    case 'yearToDecade': title = '年换算成年代'; break;
+                    case 'centuryToDecade': title = '世纪换算成年代'; break;
+                    case 'decadeToCentury': title = '年代换算成世纪'; break;
+                    case 'centuryToYear': title = '世纪换算成年'; break;
+                    case 'yearToCentury': title = '年换算成世纪'; break;
+                    default: title = '请选择一个换算类型'; break;
+                }
+                conversionTitle.textContent = title;
+            }
+
+            // Handle form submission for conversion
+            conversionForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const num = parseFloat(inputElement.value);
+
+                if (isNaN(num)) {
+                    feedbackContainer.textContent = '请输入有效的数字';
+                    return;
+                }
+
+                let feedbackMessage = '';
+                let calculatedResult = 0;
+                let remainder = 0;
+
+                // Conversion logic
+                switch (currentConversionType) {
+                    case 'dayToHour':
+                        calculatedResult = num * 24;
+                        feedbackMessage = `${num} 天 = ${calculatedResult} 小时`;
+                        break;
+                    case 'hourToDay':
+                        calculatedResult = Math.floor(num / 24);
+                        remainder = num % 24;
+                        feedbackMessage = `${num} 小时 = ${calculatedResult} 天 ${remainder} 小时`;
+                        break;
+                    case 'weekToDay':
+                        calculatedResult = num * 7;
+                        feedbackMessage = `${num} 个星期 = ${calculatedResult} 天`;
+                        break;
+                    case 'dayToWeek':
+                        calculatedResult = Math.floor(num / 7);
+                        remainder = num % 7;
+                        feedbackMessage = `${num} 天 = ${calculatedResult} 个星期 ${remainder} 天`;
+                        break;
+                    case 'yearToMonth':
+                        calculatedResult = num * 12;
+                        feedbackMessage = `${num} 年 = ${calculatedResult} 个月`;
+                        break;
+                    case 'monthToYear':
+                        calculatedResult = Math.floor(num / 12);
+                        remainder = num % 12;
+                        feedbackMessage = `${num} 个月 = ${calculatedResult} 年 ${remainder} 个月`;
+                        break;
+                    case 'decadeToYear':
+                        calculatedResult = num * 10;
+                        feedbackMessage = `${num} 个年代 = ${calculatedResult} 年`;
+                        break;
+                    case 'yearToDecade':
+                        calculatedResult = Math.floor(num / 10);
+                        remainder = num % 10;
+                        feedbackMessage = `${num} 年 = ${calculatedResult} 个年代 ${remainder} 年`;
+                        break;
+                    case 'centuryToDecade':
+                        calculatedResult = num * 10;
+                        feedbackMessage = `${num} 个世纪 = ${calculatedResult} 个年代`;
+                        break;
+                    case 'decadeToCentury':
+                        calculatedResult = Math.floor(num / 10);
+                        remainder = num % 10;
+                        feedbackMessage = `${num} 个年代 = ${calculatedResult} 个世纪 ${remainder} 个年代`;
+                        break;
+                    case 'centuryToYear':
+                        calculatedResult = num * 100;
+                        feedbackMessage = `${num} 个世纪 = ${calculatedResult} 年`;
+                        break;
+                    case 'yearToCentury':
+                        calculatedResult = Math.floor(num / 100);
+                        remainder = num % 100;
+                        feedbackMessage = `${num} 年 = ${calculatedResult} 个世纪 ${remainder} 年`;
+                        break;
+                    default:
+                        feedbackMessage = '请选择一个换算类型';
+                        break;
+                }
+                
+                feedbackContainer.textContent = feedbackMessage;
+            });
+            
+            // Toggle hint display
+            toggleHintButton.addEventListener('click', () => {
+                const isHidden = hintContainer.classList.toggle('hidden');
+                toggleHintButton.textContent = isHidden ? '显示提示' : '隐藏提示';
+                if (!isHidden) {
+                    const isMultiplication = ['dayToHour', 'weekToDay', 'yearToMonth', 'decadeToYear', 'centuryToDecade', 'centuryToYear'].includes(currentConversionType);
+                    hintContainer.textContent = isMultiplication ? '大换小，用乘法。' : '小换大，用除法。';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

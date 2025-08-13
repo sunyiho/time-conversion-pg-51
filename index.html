@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -157,7 +156,11 @@
                     case 'hourToDay':
                         calculatedResult = Math.floor(num / 24);
                         remainder = num % 24;
-                        feedbackMessage = `${num} 小时 = ${calculatedResult} 天 ${remainder} 小时`;
+                        // Conditional display to hide the 0 units
+                        const hourToDayParts = [];
+                        if (calculatedResult > 0) hourToDayParts.push(`${calculatedResult} 天`);
+                        if (remainder > 0) hourToDayParts.push(`${remainder} 小时`);
+                        feedbackMessage = `${num} 小时 = ${hourToDayParts.join(' ')}`;
                         break;
                     case 'weekToDay':
                         calculatedResult = num * 7;
@@ -166,7 +169,11 @@
                     case 'dayToWeek':
                         calculatedResult = Math.floor(num / 7);
                         remainder = num % 7;
-                        feedbackMessage = `${num} 天 = ${calculatedResult} 个星期 ${remainder} 天`;
+                        // Conditional display to hide the 0 units
+                        const dayToWeekParts = [];
+                        if (calculatedResult > 0) dayToWeekParts.push(`${calculatedResult} 个星期`);
+                        if (remainder > 0) dayToWeekParts.push(`${remainder} 天`);
+                        feedbackMessage = `${num} 天 = ${dayToWeekParts.join(' ')}`;
                         break;
                     case 'yearToMonth':
                         calculatedResult = num * 12;
@@ -175,7 +182,11 @@
                     case 'monthToYear':
                         calculatedResult = Math.floor(num / 12);
                         remainder = num % 12;
-                        feedbackMessage = `${num} 个月 = ${calculatedResult} 年 ${remainder} 个月`;
+                        // Conditional display to hide the 0 units
+                        const monthToYearParts = [];
+                        if (calculatedResult > 0) monthToYearParts.push(`${calculatedResult} 年`);
+                        if (remainder > 0) monthToYearParts.push(`${remainder} 个月`);
+                        feedbackMessage = `${num} 个月 = ${monthToYearParts.join(' ')}`;
                         break;
                     case 'decadeToYear':
                         calculatedResult = num * 10;
@@ -184,7 +195,11 @@
                     case 'yearToDecade':
                         calculatedResult = Math.floor(num / 10);
                         remainder = num % 10;
-                        feedbackMessage = `${num} 年 = ${calculatedResult} 个年代 ${remainder} 年`;
+                        // Conditional display to hide the 0 units
+                        const yearToDecadeParts = [];
+                        if (calculatedResult > 0) yearToDecadeParts.push(`${calculatedResult} 个年代`);
+                        if (remainder > 0) yearToDecadeParts.push(`${remainder} 年`);
+                        feedbackMessage = `${num} 年 = ${yearToDecadeParts.join(' ')}`;
                         break;
                     case 'centuryToDecade':
                         calculatedResult = num * 10;
@@ -193,7 +208,11 @@
                     case 'decadeToCentury':
                         calculatedResult = Math.floor(num / 10);
                         remainder = num % 10;
-                        feedbackMessage = `${num} 个年代 = ${calculatedResult} 个世纪 ${remainder} 个年代`;
+                        // Conditional display to hide the 0 units
+                        const decadeToCenturyParts = [];
+                        if (calculatedResult > 0) decadeToCenturyParts.push(`${calculatedResult} 个世纪`);
+                        if (remainder > 0) decadeToCenturyParts.push(`${remainder} 个年代`);
+                        feedbackMessage = `${num} 个年代 = ${decadeToCenturyParts.join(' ')}`;
                         break;
                     case 'centuryToYear':
                         calculatedResult = num * 100;
@@ -202,7 +221,11 @@
                     case 'yearToCentury':
                         calculatedResult = Math.floor(num / 100);
                         remainder = num % 100;
-                        feedbackMessage = `${num} 年 = ${calculatedResult} 个世纪 ${remainder} 年`;
+                        // Conditional display to hide the 0 units
+                        const yearToCenturyParts = [];
+                        if (calculatedResult > 0) yearToCenturyParts.push(`${calculatedResult} 个世纪`);
+                        if (remainder > 0) yearToCenturyParts.push(`${remainder} 年`);
+                        feedbackMessage = `${num} 年 = ${yearToCenturyParts.join(' ')}`;
                         break;
                     default:
                         feedbackMessage = '请选择一个换算类型';
